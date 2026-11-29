@@ -119,7 +119,9 @@ def image_facts(image):
         raise SystemExit(f"{image}: registry lookup failed: {error}") from error
     archs = archs or [config["architecture"]]
     settings = config.get("config") or {}
-    version = semver((settings.get("Labels") or {}).get("org.opencontainers.image.version"))
+    # A pinned tag such as v2.6.27 names the version, while the labels can describe the base image.
+    version = semver(tag) if re.fullmatch(r"v?\d+\.\d+\.\d+", tag) else None
+    version = version or semver((settings.get("Labels") or {}).get("org.opencontainers.image.version"))
     # Official images such as CouchDB carry their version only in the
     # environment, next to the versions of their base image's tools.
     own = re.sub(r"\W", "", repo.split("/")[-1]).upper() + "_VERSION"

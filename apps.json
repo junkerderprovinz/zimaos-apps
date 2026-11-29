@@ -121,6 +121,13 @@
     "paths": {"/storage": "/DATA"},
     "ports": {"3000": 32100, "3001": 32101}
   },
+  "milvus": {
+    "name": "milvus-jdp",
+    "category": "Developer",
+    "developer": "Milvus",
+    "description": "Milvus is a vector database built for large collections, from a few thousand to billions of embeddings. It runs as one container with embedded etcd and local storage, with the API on port 19530 and the web UI on port 9091.",
+    "tip": "Milvus reads it only on the first start, so change it before you install, or later with a client. Sign in as root, and plan for at least 2 GB of RAM."
+  },
   "obsidian": {
     "category": "Productivity",
     "developer": "Dynalist Inc.",
