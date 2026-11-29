@@ -280,7 +280,7 @@ The Stellarium planetarium in your browser on a fast Selkies web desktop: pan th
 <img src=".github/readme-icons/trialyard.png" width="84" align="left" alt="TrialYard">
 
 **[TrialYard](https://github.com/junkerderprovinz/trialyard#readme)** · [Docker compose](https://github.com/junkerderprovinz/trialyard/blob/main/docker-compose.yml)<br>
-A permanent GPU-accelerated desktop that exists to be tested in, so no experiment ever needs a production container or the host.
+A permanent web desktop with Firefox, Chrome and a GPU to test in, and a test bank that runs previews at their own address and clears them out after 48 hours.
 
 <br clear="all">
 

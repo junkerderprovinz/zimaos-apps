@@ -40,9 +40,9 @@ x-casaos:
   title:
     en_US: TrialYard
   tagline:
-    en_US: A permanent GPU-accelerated desktop that exists to be tested in, so no experiment ever needs a production container or the host.
+    en_US: A permanent web desktop with Firefox, Chrome and a GPU to test in, and a test bank that runs previews at their own address and clears them out after 48 hours.
   description:
-    en_US: A permanent web desktop to test in, with a test bank beside it that runs your previews. The Selkies desktop streams a real Firefox and a real Google Chrome to your browser, so headful clicks, pointer lock and screenshots all work. The test bank is a Docker engine of its own inside the container, so whatever you try out runs there and never on your server.
+    en_US: A permanent web desktop with Firefox, Chrome and a GPU to test in, and a test bank that runs previews at their own address and clears them out after 48 hours. The Selkies desktop streams a real Firefox and a real Google Chrome to your browser, so headful clicks, pointer lock and screenshots all work. The test bank is a Docker engine of its own inside the container, so whatever you try out runs there and never on your server.
   icon: https://cdn.jsdelivr.net/gh/junkerderprovinz/zimaos-apps@main/Apps/TrialYard/icon.png
   category: Developer
   author: Junker der Provinz
