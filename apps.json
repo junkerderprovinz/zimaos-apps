@@ -149,6 +149,13 @@
     "paths": {"/storage": "/DATA"},
     "ports": {"3000": 32130, "3001": 32131}
   },
+  "qdrant": {
+    "name": "qdrant-jdp",
+    "category": "Developer",
+    "developer": "Qdrant",
+    "env": {"QDRANT__SERVICE__API_KEY": "casaos"},
+    "tip": "Starts with QDRANT__SERVICE__API_KEY as casaos. Change it under Custom Installation before you store real data, for example to the output of openssl rand -hex 32. Clients send the key in the api-key header, and the dashboard asks for it once."
+  },
   "rustdesk": {
     "category": "Others",
     "developer": "RustDesk",
