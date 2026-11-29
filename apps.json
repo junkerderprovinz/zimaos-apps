@@ -216,6 +216,13 @@
   "trickwork": {
     "category": "Media"
   },
+  "trialyard": {
+    "category": "Developer",
+    "ports": {
+      "3000": 32200,
+      "3001": 32201
+    }
+  },
   "vectorcraft": {
     "category": "Media",
     "developer": "ArtCraft team",

@@ -1,0 +1,54 @@
+name: trialyard
+services:
+  trialyard:
+    image: ghcr.io/junkerderprovinz/trialyard:latest
+    container_name: trialyard
+    restart: unless-stopped
+    privileged: true
+    shm_size: 1gb
+    ports:
+    - 32201:3001
+    - 32200:3000
+    - 8080:8080
+    - 8081:80
+    volumes:
+    - /DATA/AppData/$AppID/config:/config
+    environment:
+      TESTBANK_DOMAIN: test.localhost
+      TESTBANK_SCHEME: http
+      TESTBANK_MAX_AGE: 48h
+      KEYBOARD_LAYOUT: us
+      TZ: $TZ
+      PUID: $PUID
+      PGID: $PGID
+      UMASK: '022'
+    labels:
+      homepage.href: ''
+      homepage.group: Tools
+      homepage.name: TrialYard
+      homepage.icon: https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/trialyard/icon.png
+      homepage.description: Test desktop and preview bank
+      glance.name: TrialYard
+      glance.icon: https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/trialyard/icon.png
+      glance.description: Test desktop and preview bank
+x-casaos:
+  id: com.junkerderprovinz.trialyard
+  main: trialyard
+  index: /
+  port_map: '32201'
+  scheme: https
+  title:
+    en_US: TrialYard
+  tagline:
+    en_US: A permanent GPU-accelerated desktop that exists to be tested in, so no experiment ever needs a production container or the host.
+  description:
+    en_US: A permanent web desktop to test in, with a test bank beside it that runs your previews. The Selkies desktop streams a real Firefox and a real Google Chrome to your browser, so headful clicks, pointer lock and screenshots all work. The test bank is a Docker engine of its own inside the container, so whatever you try out runs there and never on your server.
+  icon: https://cdn.jsdelivr.net/gh/junkerderprovinz/zimaos-apps@main/Apps/TrialYard/icon.png
+  category: Developer
+  author: Junker der Provinz
+  developer: Junker der Provinz
+  architectures:
+  - amd64
+  version: 1.1.4
+  repo: https://github.com/junkerderprovinz/trialyard
+  support: https://github.com/junkerderprovinz/trialyard/issues
