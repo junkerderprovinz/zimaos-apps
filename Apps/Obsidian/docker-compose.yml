@@ -1,0 +1,51 @@
+name: obsidian
+services:
+  obsidian:
+    image: junkerderprovinz/obsidian:latest
+    container_name: obsidian
+    restart: unless-stopped
+    shm_size: 1gb
+    ports:
+    - 32191:3001
+    - 32190:3000
+    - 27123:27123
+    - 27124:27124
+    volumes:
+    - /DATA/AppData/$AppID:/config
+    environment:
+      LIVESYNC_COUCHDB_DATABASE: obsidian
+      TZ: $TZ
+      PUID: $PUID
+      PGID: $PGID
+      UMASK: '022'
+    labels:
+      homepage.href: ''
+      homepage.group: Productivity
+      homepage.name: Obsidian
+      homepage.icon: https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/obsidian/icon.png
+      homepage.description: Notes app on a web desktop
+      glance.name: Obsidian
+      glance.icon: https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/obsidian/icon.png
+      glance.description: Notes app on a web desktop
+x-casaos:
+  id: com.junkerderprovinz.obsidian
+  main: obsidian
+  index: /
+  port_map: '32191'
+  scheme: https
+  title:
+    en_US: Obsidian
+  tagline:
+    en_US: The Obsidian notes app in your browser on a fast Selkies web desktop, with Self-hosted LiveSync and the Local REST API with MCP built in.
+  description:
+    en_US: Obsidian, the note-taking app, on a Selkies web desktop. The full Obsidian desktop app runs in the container and streams to your browser as H.264 video, so your vault lives on your server and opens from any device without a VNC client. Built for amd64 and arm64.
+  icon: https://cdn.jsdelivr.net/gh/junkerderprovinz/zimaos-apps@main/Apps/Obsidian/icon.png
+  category: Productivity
+  author: Junker der Provinz
+  developer: Dynalist Inc.
+  architectures:
+  - amd64
+  - arm64
+  version: 2026.11.29
+  repo: https://github.com/junkerderprovinz/obsidian
+  support: https://github.com/junkerderprovinz/obsidian/issues

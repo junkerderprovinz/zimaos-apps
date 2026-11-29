@@ -121,6 +121,11 @@
     "paths": {"/storage": "/DATA"},
     "ports": {"3000": 32100, "3001": 32101}
   },
+  "obsidian": {
+    "category": "Productivity",
+    "developer": "Dynalist Inc.",
+    "ports": {"3000": 32190, "3001": 32191}
+  },
   "opencloud": {
     "category": "Productivity",
     "developer": "OpenCloud"

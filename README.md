@@ -196,6 +196,14 @@ LightCraft on a Selkies web desktop, a photo library and raw developer that sits
 
 <br clear="all">
 
+<a id="obsidian"></a>
+<img src=".github/readme-icons/obsidian.png" width="84" align="left" alt="Obsidian">
+
+**[Obsidian](https://github.com/junkerderprovinz/obsidian#readme)** · [Docker compose](https://github.com/junkerderprovinz/obsidian/blob/main/compose.yaml)<br>
+The Obsidian notes app in your browser on a fast Selkies web desktop, with Self-hosted LiveSync and the Local REST API with MCP built in.
+
+<br clear="all">
+
 <a id="opencloud"></a>
 <img src=".github/readme-icons/opencloud.png" width="84" align="left" alt="OpenCloud">
 
