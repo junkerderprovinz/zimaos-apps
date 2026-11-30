@@ -177,7 +177,7 @@
   "rustfs": {
     "category": "Others",
     "developer": "RustFS",
-    "tagline": "An S3-compatible object store written in Rust. Still a pre-release: every version so far is a release candidate.",
+    "tagline": "An S3-compatible object store written in Rust.",
     "description": "RustFS is an S3-compatible object store written in Rust under the Apache-2.0 licence, one of the alternatives people turned to after MinIO's open edition stopped moving."
   },
   "seafile": {

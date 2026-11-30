@@ -349,7 +349,7 @@ The vector database for RAG and semantic search, on the official image with stor
 <img src=".github/readme-icons/rustfs.png" width="84" align="left" alt="RustFS">
 
 **[RustFS](https://github.com/junkerderprovinz/unraid-apps/blob/main/rustfs/README.md)** · [Docker compose](https://github.com/junkerderprovinz/unraid-apps/blob/main/rustfs/compose.yaml)<br>
-An S3 object store in Rust, with the two fixes it needs to run on Unraid at all. Pre-release: every version so far is a release candidate.
+An S3 object store in Rust, with the two fixes it needs to run on Unraid at all.
 
 <br clear="all">
 
