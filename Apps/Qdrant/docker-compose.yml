@@ -41,7 +41,7 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: 1.20.2
+  version: 1.20.3
   tips:
     before_install:
       en_US: Starts with QDRANT__SERVICE__API_KEY as casaos. Change it under Custom Installation before you store real data, for example to the output of openssl rand -hex 32. Clients send the key in the api-key header, and the dashboard asks for it once.
