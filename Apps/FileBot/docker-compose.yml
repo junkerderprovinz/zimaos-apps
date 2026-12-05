@@ -56,6 +56,6 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: 1.0.2
+  version: 1.0.3
   repo: https://github.com/junkerderprovinz/filebot
   support: https://github.com/junkerderprovinz/filebot/issues
