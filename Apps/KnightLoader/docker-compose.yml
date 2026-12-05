@@ -6,6 +6,7 @@ services:
     restart: unless-stopped
     ports:
     - 8749:8749
+    - 8749:8749/udp
     volumes:
     - /DATA/AppData/$AppID:/data
     - /DATA/Downloads:/data/downloads
@@ -40,6 +41,6 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: 3.0.1
+  version: 3.0.3
   repo: https://github.com/junkerderprovinz/knightloader
   support: https://github.com/junkerderprovinz/knightloader/issues
