@@ -1,0 +1,28 @@
+{
+  "tagline": "The vector database for RAG and semantic search, on the official image with storage and snapshots in appdata and a field for an API key.",
+  "description": "Qdrant is a vector database. It stores embeddings together with a JSON payload and finds the closest matches in milliseconds. RAG pipelines look up their context there, and AI agents keep their long-term memory in it. This is the official qdrant/qdrant image, with the HTTP API and the web dashboard on port 6333 and gRPC on port 6334.",
+  "category": "Developer",
+  "author": "Junker der Provinz",
+  "developer": "Qdrant",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tips": {
+    "before_install": "Starts with QDRANT__SERVICE__API_KEY as casaos. Change it under Custom Installation before you store real data, for example to the output of openssl rand -hex 32. Clients send the key in the api-key header, and the dashboard asks for it once."
+  },
+  "repo": "https://github.com/junkerderprovinz/unraid-apps/blob/main/qdrant/README.md",
+  "support": "https://github.com/junkerderprovinz/unraid-apps/issues",
+  "title": "Qdrant",
+  "base_url": "https://junkerderprovinz.github.io/zimaos-apps",
+  "id": "com.junkerderprovinz.qdrant",
+  "version": "1.20.3",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 74414996,
+    "arm64": 72382506
+  }
+}

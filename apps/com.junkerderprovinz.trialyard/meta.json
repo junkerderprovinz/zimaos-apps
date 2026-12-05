@@ -1,0 +1,23 @@
+{
+  "tagline": "A permanent web desktop with Firefox, Chrome and a GPU to test in, and a test bank that runs previews at their own address and clears them out after 48 hours.",
+  "description": "A permanent web desktop with Firefox, Chrome and a GPU to test in, and a test bank that runs previews at their own address and clears them out after 48 hours. The Selkies desktop streams a real Firefox and a real Google Chrome to your browser, so headful clicks, pointer lock and screenshots all work. The test bank is a Docker engine of its own inside the container, so whatever you try out runs there and never on your server.",
+  "category": "Developer",
+  "author": "Junker der Provinz",
+  "developer": "Junker der Provinz",
+  "architectures": [
+    "amd64"
+  ],
+  "repo": "https://github.com/junkerderprovinz/trialyard",
+  "support": "https://github.com/junkerderprovinz/trialyard/issues",
+  "title": "TrialYard",
+  "base_url": "https://junkerderprovinz.github.io/zimaos-apps",
+  "id": "com.junkerderprovinz.trialyard",
+  "version": "1.1.4",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 1702571593
+  }
+}
