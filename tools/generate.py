@@ -65,8 +65,13 @@ def github(path):
         headers["Authorization"] = f"Bearer {token}"
     try:
         return get(f"https://api.github.com/{path}", headers)
-    except urllib.error.HTTPError:
-        return None
+    except urllib.error.HTTPError as error:
+        # Only a 404 means there is nothing there. A rate limit or a bad token would
+        # otherwise pass for a repository without releases and put the base image's
+        # version on the card.
+        if error.code == 404:
+            return None
+        raise SystemExit(f"GitHub {path}: {error}") from error
 
 
 def registry(image):
