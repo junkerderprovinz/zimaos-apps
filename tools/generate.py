@@ -75,11 +75,15 @@ def github(path):
 
 
 def registry(image):
-    """Return the registry host, repository and tag of an image reference."""
+    """Return the registry to look an image up on, its repository and tag."""
     name, _, tag = image.rpartition(":") if ":" in image.split("/")[-1] else (image, "", "latest")
     parts = name.split("/")
     if "." in parts[0] or ":" in parts[0]:
         host, repo = parts[0], "/".join(parts[1:])
+    elif parts[0] == "junkerderprovinz":
+        # GHCR serves the same images without Docker Hub's hourly pull limit, which our
+        # images alone would nearly use up.
+        host, repo = "ghcr.io", name
     else:
         host, repo = "registry-1.docker.io", name if "/" in name else f"library/{name}"
     return host, repo, tag or "latest"
