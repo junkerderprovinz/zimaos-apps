@@ -1,0 +1,43 @@
+name: trialyard
+services:
+  trialyard:
+    image: ghcr.io/junkerderprovinz/trialyard:latest@sha256:52f21b039e3be50215da82834183a27e4c45be25f9496f41493739f386e6c0d1
+    container_name: trialyard
+    restart: unless-stopped
+    privileged: true
+    shm_size: 1gb
+    ports:
+      - 32201:3001
+      - 32200:3000
+      - 8080:8080
+      - 8081:80
+    volumes:
+      - /DATA/AppData/$AppID/config:/config
+    environment:
+      TESTBANK_DOMAIN: test.localhost
+      TESTBANK_SCHEME: http
+      TESTBANK_MAX_AGE: 48h
+      KEYBOARD_LAYOUT: us
+      TZ: $TZ
+      PUID: $PUID
+      PGID: $PGID
+      UMASK: '022'
+    labels:
+      homepage.href: ''
+      homepage.group: Tools
+      homepage.name: TrialYard
+      homepage.icon: https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/trialyard/icon.png
+      homepage.description: Test desktop and preview bank
+      glance.name: TrialYard
+      glance.icon: https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/trialyard/icon.png
+      glance.description: Test desktop and preview bank
+x-casaos:
+  id: com.junkerderprovinz.trialyard
+  main: trialyard
+  index: /
+  port_map: '32201'
+  scheme: https
+  title:
+    en_US: TrialYard
+  icon: https://junkerderprovinz.github.io/zimaos-apps/apps/com.junkerderprovinz.trialyard/assets/icon.png
+  version: 1.1.5

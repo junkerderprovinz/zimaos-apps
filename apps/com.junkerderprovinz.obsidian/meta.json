@@ -1,0 +1,25 @@
+{
+  "tagline": "The Obsidian notes app in your browser on a fast Selkies web desktop, with Self-hosted LiveSync and the Local REST API with MCP built in.",
+  "description": "Obsidian, the note-taking app, on a Selkies web desktop. The full Obsidian desktop app runs in the container and streams to your browser as H.264 video, so your vault lives on your server and opens from any device without a VNC client. Built for amd64 and arm64.",
+  "category": "Productivity",
+  "author": "Junker der Provinz",
+  "developer": "Dynalist Inc.",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "repo": "https://github.com/junkerderprovinz/obsidian",
+  "support": "https://github.com/junkerderprovinz/obsidian/issues",
+  "title": "Obsidian",
+  "base_url": "https://junkerderprovinz.github.io/zimaos-apps",
+  "id": "com.junkerderprovinz.obsidian",
+  "version": "1.0.5",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 670671516,
+    "arm64": 655175063
+  }
+}

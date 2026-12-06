@@ -1,0 +1,28 @@
+{
+  "tagline": "The vector database for large collections, run as one container with embedded etcd and local storage, with sign-in on and everything in appdata.",
+  "description": "Milvus is a vector database built for large collections, from a few thousand to billions of embeddings. It runs as one container with embedded etcd and local storage, with the API on port 19530 and the web UI on port 9091.",
+  "category": "Developer",
+  "author": "Junker der Provinz",
+  "developer": "Milvus",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tips": {
+    "before_install": "Starts with COMMON_SECURITY_DEFAULTROOTPASSWORD as casaos. Change it under Custom Installation before you store real data. Milvus reads it only on the first start, so change it before you install, or later with a client. Sign in as root, and plan for at least 2 GB of RAM."
+  },
+  "repo": "https://github.com/junkerderprovinz/unraid-apps/blob/main/milvus/README.md",
+  "support": "https://github.com/junkerderprovinz/unraid-apps/issues",
+  "title": "Milvus",
+  "base_url": "https://junkerderprovinz.github.io/zimaos-apps",
+  "id": "com.junkerderprovinz.milvus",
+  "version": "3.0.7",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 534822170,
+    "arm64": 969488181
+  }
+}
