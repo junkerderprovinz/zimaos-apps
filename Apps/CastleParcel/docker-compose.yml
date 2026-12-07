@@ -46,6 +46,6 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: 2.2.6
+  version: 2.2.7
   repo: https://github.com/junkerderprovinz/castleparcel
   support: https://github.com/junkerderprovinz/castleparcel/issues
