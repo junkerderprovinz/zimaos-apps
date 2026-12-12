@@ -1,0 +1,39 @@
+name: obsidian
+services:
+  obsidian:
+    image: junkerderprovinz/obsidian:latest
+    container_name: obsidian
+    restart: unless-stopped
+    shm_size: 1gb
+    ports:
+      - 32191:3001
+      - 32190:3000
+      - 27123:27123
+      - 27124:27124
+    volumes:
+      - /DATA/AppData/$AppID:/config
+    environment:
+      LIVESYNC_COUCHDB_DATABASE: obsidian
+      TZ: $TZ
+      PUID: $PUID
+      PGID: $PGID
+      UMASK: '022'
+    labels:
+      homepage.href: ''
+      homepage.group: Productivity
+      homepage.name: Obsidian
+      homepage.icon: https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/obsidian/icon.png
+      homepage.description: Notes app on a web desktop
+      glance.name: Obsidian
+      glance.icon: https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/obsidian/icon.png
+      glance.description: Notes app on a web desktop
+x-casaos:
+  id: com.junkerderprovinz.obsidian
+  main: obsidian
+  index: /
+  port_map: '32191'
+  scheme: https
+  title:
+    en_US: Obsidian
+  icon: https://junkerderprovinz.github.io/zimaos-apps/apps/com.junkerderprovinz.obsidian/assets/icon.png
+  version: 1.0.5
