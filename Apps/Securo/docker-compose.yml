@@ -23,6 +23,7 @@ services:
       OIDC_ENABLED: 'false'
       OIDC_PROVIDER_NAME: OIDC
       LOCAL_AUTH_ENABLED: 'true'
+      AGENTS_ENABLED: 'false'
       PUID: $PUID
       PGID: $PGID
     labels:
@@ -53,6 +54,6 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: 1.1.3
+  version: 1.1.4
   repo: https://github.com/junkerderprovinz/securo
   support: https://github.com/junkerderprovinz/securo/issues
