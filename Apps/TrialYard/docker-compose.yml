@@ -6,6 +6,7 @@ services:
     restart: unless-stopped
     privileged: true
     shm_size: 1gb
+    pids_limit: 4096
     ports:
     - 32201:3001
     - 32200:3000
