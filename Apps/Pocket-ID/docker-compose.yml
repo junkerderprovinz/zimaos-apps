@@ -1,19 +1,20 @@
 name: pocket-id-jdp
 services:
   pocket-id:
-    image: pocketid/pocket-id:v2
+    image: pocketid/pocket-id:latest
     container_name: pocket-id
     restart: unless-stopped
+    user: 0:0
     ports:
     - 1411:1411
     volumes:
     - /DATA/AppData/$AppID:/app/data
+    - /DATA/AppData/$AppID/cache:/app/cache
     environment:
       APP_URL: https://id.example.com
       ENCRYPTION_KEY: ''
       TRUST_PROXY: 'false'
-      PUID: $PUID
-      PGID: $PGID
+      ALLOW_INSECURE_CALLBACK_URLS: 'false'
       CLOUDFLARE_LOCATION_HEADERS: 'false'
       AUDIT_LOG_RETENTION_DAYS: '90'
       UI_CONFIG_DISABLED: 'false'
@@ -47,8 +48,9 @@ x-casaos:
   developer: Pocket ID
   architectures:
   - amd64
+  - arm
   - arm64
-  version: 2.19.3
+  version: 3.0.0
   tips:
     before_install:
       en_US: 'Set APP_URL, ENCRYPTION_KEY under Custom Installation before the first start. Generate ENCRYPTION_KEY with openssl rand -base64 32 and keep a copy: without it the stored data cannot be read. Passkeys need HTTPS, so APP_URL is the address of the reverse proxy in front of Pocket ID.'
