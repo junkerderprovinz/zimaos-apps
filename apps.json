@@ -99,6 +99,10 @@
     "paths": {"/watch": "/DATA/Media/HandBrake/watch", "/output": "/DATA/Media/HandBrake/output", "/storage": "/DATA"},
     "ports": {"3000": 32070, "3001": 32071}
   },
+  "happier": {
+    "category": "Developer",
+    "developer": "Happier"
+  },
   "jdownloader": {
     "category": "Media",
     "developer": "AppWork",
