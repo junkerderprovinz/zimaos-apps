@@ -7,6 +7,9 @@ x-casaos block the store reads.
 
     python tools/generate.py ../unraid-apps          write Apps/
     python tools/generate.py ../unraid-apps --check  fail if Apps/ is stale
+
+A pull request adds --changed with the files it changes, so only the apps it
+touches are checked against the registries.
 """
 
 import argparse
@@ -36,6 +39,9 @@ SYSTEM_VALUES = {"PUID": "$PUID", "PGID": "$PGID", "TZ": "$TZ"}
 # $DefaultPassword with nothing. A plain install then starts; the tip asks to
 # change them.
 CREDENTIALS = [(re.compile(r"PASSWORD|SECRET"), "casaos"), (re.compile(r"USER|ACCESS_KEY"), "admin")]
+
+# A change to one of these can change every app's files.
+SHARED = ("tools/", "apps.json", "README.md", ".github/workflows/generate.yml")
 
 MANIFESTS = ", ".join([
     "application/vnd.oci.image.index.v1+json",
@@ -198,9 +204,45 @@ def host_port(mapping, ports):
     return f"{ports.get(target.split('/')[0], host)}:{target}"
 
 
-def build(feed, gen_compose, app, overrides):
+def template(feed, app, overrides):
     xml = overrides.get("xml", f"{app}.xml")
-    root = ET.parse(feed / app / xml).getroot()
+    return xml, ET.parse(feed / app / xml).getroot()
+
+
+def store_name(root, app):
+    return (root.findtext("Name") or app).strip()
+
+
+def owners(feed, apps):
+    """Map each app's folder in Apps/ and its README icon to the app."""
+    paths = {}
+    for app, overrides in apps.items():
+        _xml, root = template(feed, app, overrides)
+        paths["Apps/" + store_name(root, app)] = app
+        paths[f".github/readme-icons/{app}.png"] = app
+    return paths
+
+
+def owner(path, paths):
+    return paths.get("/".join(path.split("/")[:2])) or paths.get(path)
+
+
+def changed_apps(changed, paths):
+    """Return the apps the changed files belong to, or None if every app needs checking."""
+    picked = set()
+    for path in changed:
+        app = owner(path, paths)
+        if app:
+            picked.add(app)
+        elif path.startswith(SHARED + ("Apps/", ".github/readme-icons/")):
+            # Shared inputs can change any app, and leftover files show up only in a full check.
+            return None
+    # Other files, such as the remaining workflows, never reach the store.
+    return picked
+
+
+def build(feed, gen_compose, app, overrides):
+    xml, root = template(feed, app, overrides)
     text, unknown = gen_compose.compose(app, xml)
     required = re.findall(r"^\s+(\w+):.*# required$", text, re.M)
     doc = yaml.safe_load(text)
@@ -246,7 +288,7 @@ def build(feed, gen_compose, app, overrides):
     wrapper = repo is not None and repo.group(0).endswith("/unraid-apps")
     version = (release_version(repo.group(0)) if repo and not wrapper else None) or image_version \
         or release_version(root.findtext("Project")) or built
-    name = (root.findtext("Name") or app).strip()
+    name = store_name(root, app)
     tagline = overrides.get("tagline") or card_text(feed, app) or name
     description = overrides.get("description") or first_paragraph(root)
     if unraid_specific(description):
@@ -320,19 +362,33 @@ def readme(current, feed, apps):
     return re.sub(r"badge/Apps-\d+-", f"badge/Apps-{len(apps)}-", current)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description="Write the ZimaOS store from the Unraid templates.")
     parser.add_argument("feed", type=Path, help="checkout of junkerderprovinz/unraid-apps")
     parser.add_argument("--check", action="store_true", help="report stale files instead of writing")
-    args = parser.parse_args()
+    parser.add_argument("--changed", nargs="*", metavar="FILE",
+                        help="with --check, only check the apps these files belong to")
+    args = parser.parse_args(argv)
+    if args.changed is not None and not args.check:
+        parser.error("--changed needs --check")
 
     gen_compose = load_gen_compose(args.feed)
     apps = json.loads((ROOT / "apps.json").read_text(encoding="utf-8"))
+
+    # Upstream images and releases move between the nightly rebuilds, so a
+    # full check would fail a pull request for apps it never touched.
+    paths = owners(args.feed, apps)
+    scope = None
+    if args.changed is not None:
+        scope = changed_apps(args.changed, paths)
+        print("checking " + ("every app" if scope is None else ", ".join(sorted(scope)) or "no app"), file=sys.stderr)
 
     # The icons are copied rather than linked, so the store holds everything
     # it shows and keeps working if unraid-apps moves.
     wanted, listed = {}, []
     for app, overrides in apps.items():
+        if scope is not None and app not in scope:
+            continue
         result = build(args.feed, gen_compose, app, overrides)
         if result is None:
             print(f"{app}: no web UI, skipped", file=sys.stderr)
@@ -344,9 +400,10 @@ def main():
         wanted[f".github/readme-icons/{app}.png"] = (
             args.feed / ".github" / "readme-icons" / f"{app}.png"
         ).read_bytes()
-    wanted["README.md"] = readme(
-        (ROOT / "README.md").read_text(encoding="utf-8"), args.feed, listed
-    ).encode("utf-8")
+    if scope is None:
+        wanted["README.md"] = readme(
+            (ROOT / "README.md").read_text(encoding="utf-8"), args.feed, listed
+        ).encode("utf-8")
 
     stale = []
     for name, content in wanted.items():
@@ -357,7 +414,10 @@ def main():
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(content)
     present = [p for d in ("Apps", ".github/readme-icons") for p in (ROOT / d).rglob("*") if p.is_file()]
-    removed = [p for p in sorted(p.relative_to(ROOT).as_posix() for p in present) if p not in wanted]
+    present = sorted(p.relative_to(ROOT).as_posix() for p in present)
+    if scope is not None:
+        present = [p for p in present if owner(p, paths) in scope]
+    removed = [p for p in present if p not in wanted]
     stale += removed
     if not args.check:
         for leftover in removed:

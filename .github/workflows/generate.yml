@@ -1,10 +1,10 @@
 name: Generate
 
 # Apps/, the README icons and the README's app list are built from
-# junkerderprovinz/unraid-apps. A pull request only checks that they are
-# current and that the store builds; main rebuilds them every night and on
-# demand, then publishes the store to GitHub Pages in the same run, because a
-# commit pushed with GITHUB_TOKEN starts no other workflow.
+# junkerderprovinz/unraid-apps. A pull request only checks that the apps it
+# touches are current and that the store builds; main rebuilds them every night
+# and on demand, then publishes the store to GitHub Pages in the same run,
+# because a commit pushed with GITHUB_TOKEN starts no other workflow.
 
 on:
   push:
@@ -34,6 +34,8 @@ jobs:
       DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -42,9 +44,16 @@ jobs:
 
       - run: python3 -m pip install --quiet pyyaml
 
+      - run: python3 -m unittest discover -s tools
+
       - name: Check
         if: github.event_name == 'pull_request'
-        run: python3 tools/generate.py feed --check
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git diff --name-only --no-renames "origin/$BASE_REF...HEAD" > "$RUNNER_TEMP/changed"
+          mapfile -t changed < "$RUNNER_TEMP/changed"
+          python3 tools/generate.py feed --check --changed "${changed[@]}"
 
       - name: Build and commit
         if: github.event_name != 'pull_request'
