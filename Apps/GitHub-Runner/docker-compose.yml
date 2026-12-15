@@ -17,6 +17,7 @@ services:
       RUN_AS_ROOT: 'true'
       DEREGISTER_ON_STOP: 'true'
       RETRY_SECONDS: '300'
+      FALLBACK_LABEL: fallback
     labels:
       homepage.group: Tools
       homepage.name: GitHub-Runner
@@ -44,6 +45,6 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: 1.0.7
+  version: 1.0.10
   repo: https://github.com/junkerderprovinz/github-runner
   support: https://github.com/junkerderprovinz/github-runner/issues
