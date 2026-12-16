@@ -40,7 +40,7 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: 3.5.3
+  version: 3.5.4
   tips:
     before_install:
       en_US: Starts with COUCHDB_PASSWORD as casaos. Change it under Custom Installation before you store real data.
