@@ -43,7 +43,7 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: 2026.12.7
+  version: 2026.12.17
   tips:
     before_install:
       en_US: Set HAPPIER_PUBLIC_SERVER_URL, HAPPIER_WEBAPP_URL under Custom Installation before the first start.
