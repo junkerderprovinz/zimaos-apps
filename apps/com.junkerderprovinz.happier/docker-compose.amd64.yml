@@ -1,0 +1,36 @@
+name: happier
+services:
+  happier:
+    image: happierdev/relay-server:stable@sha256:aec935fa88edf98e29b5e6fe40c64c2f052fba4ce5671c992f366729be02a4e6
+    container_name: happier
+    restart: unless-stopped
+    user: 0:0
+    ports:
+      - 3005:3005
+    volumes:
+      - /DATA/AppData/$AppID:/data
+    environment:
+      HAPPIER_PUBLIC_SERVER_URL: ''
+      HAPPIER_WEBAPP_URL: ''
+      AUTH_ANONYMOUS_SIGNUP_ENABLED: 'true'
+      HAPPIER_INSTANCE_PING: '0'
+      METRICS_ENABLED: 'false'
+    labels:
+      homepage.href: ''
+      homepage.group: Tools
+      homepage.name: Happier Server
+      homepage.icon: https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/happier/icon.png
+      homepage.description: Relay for coding agents on your phone
+      glance.name: Happier Server
+      glance.icon: https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/happier/icon.png
+      glance.description: Relay for coding agents on your phone
+x-casaos:
+  id: com.junkerderprovinz.happier
+  main: happier
+  index: /
+  port_map: '3005'
+  scheme: http
+  title:
+    en_US: Happier Server
+  icon: https://junkerderprovinz.github.io/zimaos-apps/apps/com.junkerderprovinz.happier/assets/icon.png
+  version: 2026.12.17

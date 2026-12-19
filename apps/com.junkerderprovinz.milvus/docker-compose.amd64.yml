@@ -1,0 +1,48 @@
+name: milvus-jdp
+services:
+  milvus:
+    image: milvusdb/milvus:v3.0.7@sha256:e6064092923dc4070ad4bcf2f8b6ce9ac74b4c183141c51f7da68ff0e26c84cc
+    container_name: milvus
+    restart: unless-stopped
+    user: 0:0
+    ports:
+      - 19530:19530
+      - 9091:9091
+    volumes:
+      - /DATA/AppData/$AppID:/var/lib/milvus
+    environment:
+      COMMON_SECURITY_DEFAULTROOTPASSWORD: casaos
+      COMMON_SECURITY_AUTHORIZATIONENABLED: 'true'
+      ETCD_USE_EMBED: 'true'
+      ETCD_DATA_DIR: /var/lib/milvus/etcd
+      ETCD_CONFIG_PATH: /var/lib/milvus/configs/embedEtcd.yaml
+      COMMON_STORAGETYPE: local
+      DEPLOY_MODE: STANDALONE
+    labels:
+      homepage.href: ''
+      homepage.group: Tools
+      homepage.name: Milvus
+      homepage.icon: https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/milvus/icon.png
+      homepage.description: Vector database for large collections
+      glance.name: Milvus
+      glance.icon: https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/milvus/icon.png
+      glance.description: Vector database for large collections
+    security_opt:
+      - seccomp=unconfined
+    healthcheck:
+      test: curl -f http://localhost:9091/healthz
+      interval: 30s
+      start_period: 90s
+      timeout: 20s
+      retries: 3
+    command: 'sh -c ''mkdir -p /var/lib/milvus/configs && (cd /var/lib/milvus/configs && { [ -f embedEtcd.yaml ] || printf "%s\n" "listen-client-urls: http://0.0.0.0:2379" "advertise-client-urls: http://0.0.0.0:2379" "quota-backend-bytes: 4294967296" "auto-compaction-mode: revision" "auto-compaction-retention: \"1000\"" > embedEtcd.yaml; } && { [ -f user.yaml ] || echo "# Extra config to override default milvus.yaml" > user.yaml; }) && find /var/lib/milvus ! -user milvus -exec chown milvus:milvus {} + && ln -sf /var/lib/milvus/configs/user.yaml /milvus/configs/user.yaml && exec env -u LD_PRELOAD setpriv --reuid=milvus --regid=milvus --init-groups env LD_PRELOAD=/milvus/lib/libjemalloc.so milvus run standalone'''
+x-casaos:
+  id: com.junkerderprovinz.milvus
+  main: milvus
+  index: /webui/
+  port_map: '9091'
+  scheme: http
+  title:
+    en_US: Milvus
+  icon: https://junkerderprovinz.github.io/zimaos-apps/apps/com.junkerderprovinz.milvus/assets/icon.png
+  version: 3.0.7
