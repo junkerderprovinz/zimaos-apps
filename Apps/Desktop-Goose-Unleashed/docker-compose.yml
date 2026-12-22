@@ -1,0 +1,51 @@
+name: desktop-goose-unleashed
+services:
+  desktop-goose-unleashed:
+    image: junkerderprovinz/desktop-goose-unleashed:latest
+    container_name: desktop-goose-unleashed
+    restart: unless-stopped
+    hostname: desktop-goose-unleashed
+    ports:
+    - 5173:5173
+    volumes:
+    - /DATA/AppData/$AppID:/config
+    environment:
+      GOOSE_PASSWORD: ''
+      PUID: $PUID
+      PGID: $PGID
+      UMASK: '022'
+      TZ: $TZ
+    labels:
+      homepage.href: ''
+      homepage.group: Tools
+      homepage.name: Desktop Goose Unleashed
+      homepage.icon: https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/desktop-goose-unleashed/icon.png
+      homepage.description: A naughty goose that is your AI assistant
+      glance.name: Desktop Goose Unleashed
+      glance.icon: https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/desktop-goose-unleashed/icon.png
+      glance.description: A naughty goose that is your AI assistant
+x-casaos:
+  id: com.junkerderprovinz.desktop-goose-unleashed
+  main: desktop-goose-unleashed
+  index: /
+  port_map: '5173'
+  scheme: http
+  title:
+    en_US: Desktop-Goose-Unleashed
+  tagline:
+    en_US: A very naughty goose and a very useful AI assistant. She steals your mouse pointer, then gets your tasks done. You pick the brain she runs on. Also available as a ghost.
+  description:
+    en_US: You know Desktop Goose? This one is smarter. And much, much naughtier. Lady Honk is your AI assistant. She struts across your browser, drags in memes, lays eggs and steals your mouse pointer. Click her, type what you need done, and she takes care of it. Before she changes a file or runs a command, she waits for your yes. A few brains can't ask, and she tells you which ones before you connect them. If geese aren't your thing, Sir Booh haunts the place instead. This is an unofficial project and has no connection to Desktop Goose by samperson.
+  icon: https://cdn.jsdelivr.net/gh/junkerderprovinz/zimaos-apps@main/Apps/Desktop-Goose-Unleashed/icon.png
+  category: Productivity
+  author: Junker der Provinz
+  developer: Junker der Provinz
+  architectures:
+  - amd64
+  - arm64
+  version: 1.0.0
+  tips:
+    before_install:
+      en_US: Set GOOSE_PASSWORD under Custom Installation before the first start. She won't start without it. You pick her brain. A cloud model or a local one such as Ollama only needs its key or address in her settings under Brain. Claude Code, Codex and the others that run in a terminal have to be in the container too. Open a shell there from a terminal on your Zima with docker exec -it -u 1000:1000 desktop-goose-unleashed bash, install the one you want with npm, sign in to it once and pick it under Brain. It survives updates.
+  repo: https://github.com/junkerderprovinz/desktop-goose-unleashed
+  support: https://github.com/junkerderprovinz/desktop-goose-unleashed/issues
