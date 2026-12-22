@@ -271,7 +271,7 @@ def build(feed, gen_compose, app, overrides):
     defaulted = [key for key in required if key in overrides.get("env", {})]
     for key in required:
         default = next((value for pattern, value in CREDENTIALS if pattern.search(key)), None)
-        if default and not env.get(key):
+        if default and not env.get(key) and key not in overrides.get("ask", []):
             env[key] = default
             defaulted.append(key)
     defaulted = [key for key in required if key in defaulted]
