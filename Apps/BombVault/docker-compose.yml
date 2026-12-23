@@ -15,7 +15,6 @@ services:
     - /var/run/docker.sock:/var/run/docker.sock
     environment:
       HTTP_ONLY: 'false'
-      APP_KEY: ''
       HOST_SOURCE_ROOT: /DATA
       LIBVIRT_HOST: 192.168.x.x
       LIBVIRT_SSH_PORT: '22'
@@ -53,8 +52,5 @@ x-casaos:
   - amd64
   - arm64
   version: 10.9.5
-  tips:
-    before_install:
-      en_US: 'Set APP_KEY under Custom Installation before the first start. APP_KEY takes 64 lowercase hex characters, for example from openssl rand -hex 32. Keep it safe: without it the encrypted backups cannot be restored.'
   repo: https://github.com/junkerderprovinz/bombvault
   support: https://github.com/junkerderprovinz/bombvault/issues
