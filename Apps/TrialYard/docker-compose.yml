@@ -1,7 +1,7 @@
 name: trialyard
 services:
   trialyard:
-    image: ghcr.io/junkerderprovinz/trialyard:latest
+    image: junkerderprovinz/trialyard:latest
     container_name: trialyard
     restart: unless-stopped
     privileged: true
@@ -50,6 +50,6 @@ x-casaos:
   developer: Junker der Provinz
   architectures:
   - amd64
-  version: 1.1.7
+  version: 1.1.8
   repo: https://github.com/junkerderprovinz/trialyard
   support: https://github.com/junkerderprovinz/trialyard/issues
