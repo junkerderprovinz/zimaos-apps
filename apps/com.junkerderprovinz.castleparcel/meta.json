@@ -1,0 +1,25 @@
+{
+  "tagline": "Send big files from your own server, encrypted in your browser and shared as a link that expires. Like the transfer site you know, only yours.",
+  "description": "Send big files from your own server, end-to-end encrypted. CastleParcel works like the transfer sites everyone knows: drop one file or a whole batch, pick how long the link lives (plus an optional password or download limit), and share a short link or QR code. Every file is encrypted in the browser before it uploads, so the server only stores ciphertext and never sees your files, their names or the key. No size paywall, no one else's cloud, no tracking.",
+  "category": "Productivity",
+  "author": "Junker der Provinz",
+  "developer": "Junker der Provinz",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "repo": "https://github.com/junkerderprovinz/castleparcel",
+  "support": "https://github.com/junkerderprovinz/castleparcel/issues",
+  "title": "CastleParcel",
+  "base_url": "https://junkerderprovinz.github.io/zimaos-apps",
+  "id": "com.junkerderprovinz.castleparcel",
+  "version": "2.3.0",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 15887266,
+    "arm64": 14985210
+  }
+}

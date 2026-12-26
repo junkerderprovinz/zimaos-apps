@@ -1,0 +1,28 @@
+{
+  "tagline": "A very naughty goose and a very useful AI assistant. She steals your mouse pointer, then gets your tasks done. You pick the brain she runs on. Also available as a ghost.",
+  "description": "You know Desktop Goose? This one is smarter. And much, much naughtier. Lady Honk is your AI assistant. She struts across your browser, drags in memes, lays eggs and steals your mouse pointer. Click her, type what you need done, and she takes care of it. Before she changes a file or runs a command, she waits for your yes. A few brains can't ask, and she tells you which ones before you connect them. If geese aren't your thing, Sir Booh haunts the place instead. This is an unofficial project and has no connection to Desktop Goose by samperson.",
+  "category": "Productivity",
+  "author": "Junker der Provinz",
+  "developer": "Junker der Provinz",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tips": {
+    "before_install": "Set GOOSE_PASSWORD under Custom Installation before the first start. She won't start without it. You pick her brain. A cloud model or a local one such as Ollama only needs its key or address in her settings under Brain. Claude Code, Codex and the others that run in a terminal have to be in the container too. Open a shell there from a terminal on your Zima with docker exec -it -u 1000:1000 desktop-goose-unleashed bash, install the one you want with npm, sign in to it once and pick it under Brain. It survives updates."
+  },
+  "repo": "https://github.com/junkerderprovinz/desktop-goose-unleashed",
+  "support": "https://github.com/junkerderprovinz/desktop-goose-unleashed/issues",
+  "title": "Desktop-Goose-Unleashed",
+  "base_url": "https://junkerderprovinz.github.io/zimaos-apps",
+  "id": "com.junkerderprovinz.desktop-goose-unleashed",
+  "version": "1.0.4",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 159663469,
+    "arm64": 157395034
+  }
+}

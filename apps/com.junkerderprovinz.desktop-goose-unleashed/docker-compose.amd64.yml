@@ -1,0 +1,36 @@
+name: desktop-goose-unleashed
+services:
+  desktop-goose-unleashed:
+    image: junkerderprovinz/desktop-goose-unleashed:latest@sha256:b88a157811e5b70603f9221f41cd62a2557862d031ddc6cad8000a9796d36b3a
+    container_name: desktop-goose-unleashed
+    restart: unless-stopped
+    hostname: desktop-goose-unleashed
+    ports:
+      - 5173:5173
+    volumes:
+      - /DATA/AppData/$AppID:/config
+    environment:
+      GOOSE_PASSWORD: ''
+      PUID: $PUID
+      PGID: $PGID
+      UMASK: '022'
+      TZ: $TZ
+    labels:
+      homepage.href: ''
+      homepage.group: Tools
+      homepage.name: Desktop Goose Unleashed
+      homepage.icon: https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/desktop-goose-unleashed/icon.png
+      homepage.description: A naughty goose that is your AI assistant
+      glance.name: Desktop Goose Unleashed
+      glance.icon: https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/desktop-goose-unleashed/icon.png
+      glance.description: A naughty goose that is your AI assistant
+x-casaos:
+  id: com.junkerderprovinz.desktop-goose-unleashed
+  main: desktop-goose-unleashed
+  index: /
+  port_map: '5173'
+  scheme: http
+  title:
+    en_US: Desktop-Goose-Unleashed
+  icon: https://junkerderprovinz.github.io/zimaos-apps/apps/com.junkerderprovinz.desktop-goose-unleashed/assets/icon.png
+  version: 1.0.4

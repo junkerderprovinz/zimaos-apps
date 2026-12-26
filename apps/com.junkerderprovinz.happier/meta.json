@@ -1,0 +1,28 @@
+{
+  "tagline": "Your own relay for Happier, which lets you follow and steer Claude Code, Codex and other coding agents from your phone, end-to-end encrypted.",
+  "description": "Your own relay for Happier, which lets you follow and steer Claude Code, Codex and other coding agents from your phone, end-to-end encrypted.",
+  "category": "Developer",
+  "author": "Junker der Provinz",
+  "developer": "Happier",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "tips": {
+    "before_install": "Set HAPPIER_PUBLIC_SERVER_URL, HAPPIER_WEBAPP_URL under Custom Installation before the first start."
+  },
+  "repo": "https://github.com/junkerderprovinz/unraid-apps/blob/main/happier/README.md",
+  "support": "https://github.com/junkerderprovinz/unraid-apps/issues",
+  "title": "Happier Server",
+  "base_url": "https://junkerderprovinz.github.io/zimaos-apps",
+  "id": "com.junkerderprovinz.happier",
+  "version": "2026.12.17",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 376850901,
+    "arm64": 378971417
+  }
+}
