@@ -43,7 +43,7 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: 1.0.3
+  version: 1.0.4
   tips:
     before_install:
       en_US: Set GOOSE_PASSWORD under Custom Installation before the first start. She won't start without it. You pick her brain. A cloud model or a local one such as Ollama only needs its key or address in her settings under Brain. Claude Code, Codex and the others that run in a terminal have to be in the container too. Open a shell there from a terminal on your Zima with docker exec -it -u 1000:1000 desktop-goose-unleashed bash, install the one you want with npm, sign in to it once and pick it under Brain. It survives updates.
