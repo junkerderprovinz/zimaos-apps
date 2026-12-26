@@ -51,7 +51,7 @@ The most beautiful file manager you will ever run, and the only one you need: tw
 <img src=".github/readme-icons/castleparcel.png" width="84" align="left" alt="CastleParcel">
 
 **[CastleParcel](https://github.com/junkerderprovinz/castleparcel#readme)** · [Docker compose](https://github.com/junkerderprovinz/castleparcel/blob/main/compose.yaml)<br>
-The big-file transfer site you know, on your own server and sealed: encrypted in your browser, with an optional owner sign-in, self-expiring share links, file requests and notes.
+Send big files from your own server, encrypted in your browser and shared as a link that expires. Like the transfer site you know, only yours.
 
 <br clear="all">
 
