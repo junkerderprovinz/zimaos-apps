@@ -7,7 +7,7 @@ services:
     hostname: bombvault
     ports:
     - 3443:3443
-    - 3000:3000
+    - 3442:3000
     - 3443:3443/udp
     volumes:
     - /DATA/AppData/$AppID:/config
