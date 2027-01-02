@@ -1,0 +1,37 @@
+name: pdfcraft
+services:
+  pdfcraft:
+    image: junkerderprovinz/pdfcraft:latest@sha256:dee1e857e355cc42f5dbea44f8e2849f8fb187d32cd6cf631065a7d289a92992
+    container_name: pdfcraft
+    restart: unless-stopped
+    shm_size: 1gb
+    ports:
+      - 32111:3001
+      - 32110:3000
+    volumes:
+      - /DATA/AppData/$AppID:/config
+      - /DATA:/storage
+    environment:
+      TZ: $TZ
+      PUID: $PUID
+      PGID: $PGID
+      UMASK: '022'
+    labels:
+      homepage.href: ''
+      homepage.group: Productivity
+      homepage.name: PdfCraft
+      homepage.icon: https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/pdfcraft/icon.png
+      homepage.description: Read, edit, sign and OCR PDFs
+      glance.name: PdfCraft
+      glance.icon: https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/pdfcraft/icon.png
+      glance.description: Read, edit, sign and OCR PDFs
+x-casaos:
+  id: com.junkerderprovinz.pdfcraft
+  main: pdfcraft
+  index: /
+  port_map: '32111'
+  scheme: https
+  title:
+    en_US: PdfCraft
+  icon: https://junkerderprovinz.github.io/zimaos-apps/apps/com.junkerderprovinz.pdfcraft/assets/icon.png
+  version: 1.1.5
